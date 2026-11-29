@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import React, { createContext, useContext } from "react";
 import * as ApiClient from "../api/auth";
+import { useValidateToken } from "../query/auth.qury";
 
 type AppContextType = {
   isLoggedIn: boolean;
@@ -15,11 +16,7 @@ export const AppContextProvider = ({
 }) => {
   let isLoggedIn = false;
 
-  const { isSuccess } = useQuery({
-    queryKey: ["ValidateToken"],
-    queryFn: ApiClient.validateToken,
-    retry: 0,
-  });
+  const { isSuccess } = useValidateToken();
   isLoggedIn = isSuccess;
 
   return (
