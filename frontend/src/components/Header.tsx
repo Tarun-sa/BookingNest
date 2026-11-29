@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAppContext } from "../contexts/AppContext";
+import SignOutButton from "./SignOutButton";
 
 const Header = () => {
   const { isLoggedIn } = useAppContext();
@@ -9,13 +10,22 @@ const Header = () => {
         <span className="text-white font-bold text-3xl tracking-tight">
           <Link to="/">BookingNest</Link>
         </span>
-        {}
-        <span className="flex space-x-2">
+        <span className="flex items-center gap-5 space-x-2">
           {isLoggedIn ? (
             <>
-              <Link to="/my-bookings">My Bookings</Link>
-              <Link to="/my-hotels">My Hotels</Link>
-              <button>Sign Out</button>
+              <Link
+                className="flex text-white text-center hover:text-gray-200 font-medium"
+                to="/my-bookings"
+              >
+                My Bookings
+              </Link>
+              <Link
+                className="flex text-white text-center hover:text-gray-200 font-medium"
+                to="/my-hotels"
+              >
+                My Hotels
+              </Link>
+              <SignOutButton />
             </>
           ) : (
             <Link

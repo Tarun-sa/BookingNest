@@ -1,17 +1,7 @@
 import { useForm } from "react-hook-form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as ApiClient from "../api/auth";
-import { useAppContext } from "../contexts/AppContext";
-import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
-
-export type RegisterFromData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+import { Link } from "react-router-dom";
+import type { RegisterFromData } from "../types/auth/auth.types";
+import { useRegister } from "../query/auth.qury";
 
 const Register = () => {
   const {
@@ -21,22 +11,7 @@ const Register = () => {
     formState: { errors },
   } = useForm<RegisterFromData>();
 
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-
-  const mutation = useMutation({
-    mutationFn: ApiClient.registerApi,
-    onSuccess: () => {
-      toast.success("Registration Successful");
-      queryClient.invalidateQueries({
-        queryKey: ["ValidateToken"],
-      });
-      navigate("/");
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
+  const mutation = useRegister();
 
   const onSubmit = handleSubmit((data) => {
     mutation.mutate(data);
@@ -125,7 +100,13 @@ const Register = () => {
           </span>
         )}
       </label>
-      <span>
+      <span className="flex items-center justify-between">
+        <span className="text-sm">
+          Have an account?{" "}
+          <Link className="underline" to="/sign-in">
+            Click here to login
+          </Link>
+        </span>
         <button
           type="submit"
           className="rounded-full bg-blue-600 hover:bg-blue-500 text-white p-2 font-bold "

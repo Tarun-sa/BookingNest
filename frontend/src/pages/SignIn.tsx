@@ -1,36 +1,16 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import * as ApiClient from "../api/auth";
-import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
-
-export type SignInType = {
-  email: string;
-  password: string;
-};
+import type { SignInType } from "../types/auth/auth.types";
+import { useLogin } from "../query/auth.qury";
 
 const SignIn = () => {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<SignInType>();
 
-  const mutation = useMutation({
-    mutationFn: ApiClient.loginApi,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["ValidateToken"],
-      });
-      toast.success("Logged In Successfully");
-      navigate("/");
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
+  const mutation = useLogin();
 
   const onSubmit = handleSubmit((data) => {
     mutation.mutate(data);
@@ -66,10 +46,16 @@ const SignIn = () => {
           </span>
         )}
       </label>
-      <span>
+      <span className="flex items-center justify-between">
+        <span className="text-sm">
+          Not Registered?{" "}
+          <Link className="underline" to="/register">
+            Create an account here
+          </Link>
+        </span>
         <button
           type="submit"
-          className="rounded-md bg-blue-600 hover:bg-blue-500 text-white p-2 font-bold "
+          className="rounded-md bg-blue-600 hover:bg-blue-500 text-white p-2 font-bold"
         >
           Sign In
         </button>
