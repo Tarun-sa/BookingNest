@@ -33,7 +33,7 @@ router.post(
       }
 
       const token = jwt.sign(
-        { userId: user._id },
+        { id: user._id },
         process.env.JWT_SECRET as string,
         { expiresIn: "1d" },
       );
@@ -56,6 +56,11 @@ router.post(
 
 router.get("/validate-token", verifyToken, (req: Request, res: Response) => {
   return res.status(200).json({ userId: req.userId });
+});
+
+router.post("/logout", (req: Request, res: Response) => {
+  res.clearCookie("auth_token");
+  return res.status(200).json({ message: "Logout Successfully" });
 });
 
 export default router;
